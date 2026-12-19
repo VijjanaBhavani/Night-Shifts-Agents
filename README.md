@@ -2,7 +2,7 @@
 
 > **Autonomous Overnight Tech Debt & Code Quality Engineer** powered by **Future AGI Omega**, **Tirion CLI**, and **SonarQube Cloud**.
 
-[![Quality Gate Status](https://sonarcloud.io)](https://sonarcloud.io) [![Bugs](https://sonarcloud.io)](https://sonarcloud.io) [![Vulnerabilities](https://sonarcloud.io)](https://sonarcloud.io) [![Code Smells](https://sonarcloud.io)](https://sonarcloud.io)
+![SonarQube Gate](https://shields.io) ![Omega Core](https://shields.io) ![Tirion CLI](https://shields.io) ![Crash Recovery](https://shields.io)](https://sonarcloud.io)
 
 ---
 
