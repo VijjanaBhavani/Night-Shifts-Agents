@@ -2,8 +2,6 @@
 
 > **Your Autonomous Overnight Developer Teammate** — powered by **Future AGI Omega**, **Tirion CLI**, and **SonarQube Cloud**.
 
-[![Quality Gate Status](https://sonarcloud.io)](https://sonarcloud.io)
-
 * **Live SonarQube Cloud Project:** [VijjanaBhavani_Night-Shifts-Agents](https://sonarcloud.io)
 * **Morning Briefing Dashboard:** Open `morning-report.html` (or read `MORNING_REPORT.md`)
 
