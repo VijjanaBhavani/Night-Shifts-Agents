@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" width="860" height="220" viewBox="0 0 860 220">
+<rect width="860" height="220" rx="14" fill="#0f172a"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+<rect x="20" y="75" width="135" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="87" y="101" fill="#f8fafc">Omega Memory</text><text x="87" y="119" fill="#94a3b8" font-size="11">Checkpoint</text>
+<line x1="155" y1="105" x2="185" y2="105" stroke="#64748b" stroke-width="2"/>
+<rect x="185" y="75" width="135" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="252" y="101" fill="#f8fafc">1. Scanner</text><text x="252" y="119" fill="#94a3b8" font-size="11">SonarQube API</text>
+<line x1="320" y1="105" x2="350" y2="105" stroke="#64748b" stroke-width="2"/>
+<rect x="350" y="75" width="135" height="60" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/><text x="417" y="101" fill="#f8fafc">2. Fixer</text><text x="417" y="119" fill="#94a3b8" font-size="11">Tirion CLI</text>
+<line x1="485" y1="105" x2="515" y2="105" stroke="#64748b" stroke-width="2"/>
+<rect x="515" y="75" width="135" height="60" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/><text x="582" y="101" fill="#f8fafc">3. Verifier</text><text x="582" y="119" fill="#94a3b8" font-size="11">Safety Gate</text>
+<line x1="650" y1="92" x2="695" y2="65" stroke="#10b981" stroke-width="2"/><text x="672" y="68" fill="#10b981" font-size="11">Pass</text>
+<rect x="695" y="30" width="145" height="55" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/><text x="767" y="54" fill="#f8fafc">4. Reporter</text><text x="767" y="71" fill="#94a3b8" font-size="11">45s Briefing</text>
+<line x1="650" y1="118" x2="695" y2="145" stroke="#ef4444" stroke-width="2"/><text x="672" y="152" fill="#ef4444" font-size="11">Unsafe</text>
+<rect x="695" y="125" width="145" height="55" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/><text x="767" y="149" fill="#f8fafc">Auto-Rollback</text><text x="767" y="166" fill="#94a3b8" font-size="11">Honest Log</text>
+</g></svg>
