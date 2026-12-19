@@ -1,0 +1,45 @@
+{
+  "pendingTasks": [],
+  "completed": [
+    {
+      "id": "local-0-auth-handler.ts",
+      "file": "sample-target\\auth-handler.ts",
+      "issue": "Use const/let instead of var, Remove console.log, Magic number detected [engine: regex-fallback]",
+      "source": "local-audit"
+    },
+    {
+      "id": "local-2-legacy-logger.ts",
+      "file": "sample-target\\legacy-logger.ts",
+      "issue": "Use const/let instead of var, Remove console.log [engine: regex-fallback]",
+      "source": "local-audit"
+    }
+  ],
+  "rolledBack": [
+    {
+      "id": "local-7-unsafe-eval.ts",
+      "file": "sample-target\\unsafe-eval.ts",
+      "issue": "Use const/let instead of var, Magic number detected [ROLLED_BACK, engine: regex-fallback]",
+      "source": "local-audit"
+    }
+  ],
+  "crashes": [
+    {
+      "event": "Crash recovery",
+      "timestamp": "2026-12-19T15:29:26.532Z",
+      "tasks": [
+        {
+          "id": "local-2-legacy-logger.ts",
+          "file": "sample-target\\legacy-logger.ts",
+          "issue": "Use const/let instead of var, Remove console.log",
+          "source": "local-audit"
+        },
+        {
+          "id": "local-7-unsafe-eval.ts",
+          "file": "sample-target\\unsafe-eval.ts",
+          "issue": "Use const/let instead of var, Magic number detected",
+          "source": "local-audit"
+        }
+      ]
+    }
+  ]
+}

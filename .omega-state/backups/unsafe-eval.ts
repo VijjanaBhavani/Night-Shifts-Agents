@@ -1,1 +1,2 @@
-var raw = 12345; eval("console.log(raw)");
+var rawInput = 12345;
+export function runDynamic() { return eval("rawInput + 1"); }

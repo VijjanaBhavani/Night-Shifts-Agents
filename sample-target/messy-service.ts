@@ -1,1 +1,1 @@
-var userCount = 0; console.log(userCount);
+let userCount = 0;
