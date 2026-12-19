@@ -1,127 +1,76 @@
 # Night Shift Multi-Agent Crew
 
-> **Autonomous Overnight Tech Debt & Code Quality Engineer** powered by **Future AGI Omega**, **Tirion CLI**, and **SonarQube Cloud**.
+> **Autonomous Overnight Tech Debt and Code Quality Engineer** powered by **Future AGI Omega**, **Tirion CLI**, and **SonarQube Cloud**.
 
-![SonarQube Gate](https://shields.io) ![Omega Core](https://shields.io) ![Tirion CLI](https://shields.io) ![Crash Recovery](https://shields.io)](https://sonarcloud.io)
+[![Quality Gate Status](https://sonarcloud.io)](https://sonarcloud.io)
 
----
-
-## 1. The Problem & Our Solution
-Engineering repositories accumulate silent tech debt every day: legacy `var` declarations, forgotten `console.log` statements, unexplained magic numbers, and unsafe constructs like `eval()`. Running unverified AI code edits overnight is risky—one bad refactor can break the build or introduce security flaws.
-
-**Night Shift Multi-Agent Crew** solves this by combining **autonomous refactoring** with **strict verification and automatic rollback**:
-1. **Scans** target workspaces for real code smells and security anti-patterns.
-2. **Refactors** issues headlessly using **Tirion CLI (`tirion --prompt`)** while backing up originals.
-3. **Verifies** every edit against TypeScript compilation (`tsc --noEmit`) and SonarQube safety rules—**automatically reverting unsafe edits** instead of hiding failures.
-4. **Persists** task-by-task state in **Omega Core `FileMemoryStore`** + `.omega-state/checkpoint.json` so power loss or `Ctrl+C` never loses progress.
-5. **Delivers** a 45-second, first-person **Morning Briefing** (`morning-report.html` & `MORNING_REPORT.md`) with a single **Needs You** decision at the top.
+* **Live SonarQube Cloud Dashboard:** [VijjanaBhavani_Night-Shifts-Agents](https://sonarcloud.io)
+* **Morning Briefing Dashboard:** Open `morning-report.html` (or read `MORNING_REPORT.md`)
 
 ---
 
-## 2. Multi-Agent Architecture & Tool Synergy
+## 1. What Problem This Solves
+Engineering repositories accumulate tech debt overnight: legacy `var` declarations, debug `console.log` statements, unexplained magic numbers, and unsafe constructs like `eval()`. Running unverified AI edits overnight is risky—one bad refactor can break compilation or introduce security vulnerabilities.
 
-```text
-+-------------------------------------------------------------------------+
-|                   OMEGA CORE ORCHESTRATOR & MEMORY                      |
-|   (@future-agi/omega-core FileMemoryStore + .omega-state/checkpoint)    |
-+------------------------------------+------------------------------------+
-                                     |
-        +----------------------------+----------------------------+
-        v                            v                            v
-+---------------+            +---------------+            +---------------+
-|  1. SCANNER   | ---------> |   2. FIXER    | ---------> |  3. VERIFIER  |
-|     AGENT     |            |     AGENT     |            |     AGENT     |
-+---------------+            +---------------+            +---------------+
- Scans target files           Backs up original            Runs tsc + Sonar
- for var, console,            & invokes Tirion             security checks;
- magic numbers,               CLI headlessly via           reverts unsafe
- and unsafe eval()            tirion --prompt              eval/SQL edits
-                                                                  |
-                                                                  v
-                                                          +---------------+
-                                                          |  4. MORNING   |
-                                                          |   REPORTER    |
-                                                          +---------------+
-                                                           Builds 45-sec
-                                                           first-person
-                                                           HTML & MD brief
+**Night Shift Multi-Agent Crew** solves this with an autonomous, verifiable loop:
+1. **Queries SonarQube Cloud API and Audits Target Files:** Fetches open issues from SonarQube Cloud (`VijjanaBhavani_Night-Shifts-Agents`) and scans target TypeScript files. When a workspace is clean, it honestly logs `Workspace clean — nothing to fix` instead of staging or re-seeding fake debt.
+2. **Refactors Headlessly via Tirion CLI:** Backs up the target file to `.omega-state/backups/` and invokes `tirion --deny-tool shell --prompt ...` (logging honestly whether `tirion-cli` or `regex-fallback` applied the patch).
+3. **Verifies and Auto-Reverts Unsafe Edits:** Runs `tsc --noEmit` plus SonarQube security checks, automatically rolling back any edit containing `eval()` or unsafe dynamic SQL.
+4. **Crash-Safe Omega Memory Checkpointing:** Persists task state after every item to **Omega Core `FileMemoryStore`** (`.omega-state/omega-memory.json`) and `.omega-state/checkpoint.json` so `Ctrl+C` or power loss resumes at the exact next task.
+5. **Delivers a 45-Second First-Person Morning Briefing:** Generates `morning-report.html` and `MORNING_REPORT.md` with a single **Needs You** decision at the top.
+
+---
+
+## 2. Multi-Agent Architecture and Tool Synergy
+
+```mermaid
+flowchart LR
+  O["Omega Core Memory: FileMemoryStore + Checkpoint"] --> S["1. Scanner Agent: SonarQube API + File Audit"]
+  S --> F["2. Fixer Agent: Tirion CLI Headless Refactor"]
+  F --> V{"3. Verifier Agent: tsc + SonarQube Gate"}
+  V --|Pass| R["4. Morning Reporter: 45s First-Person Briefing"]
+  V --|Unsafe eval or SQL| RB["Auto-Rollback and Honest Log"]
+  RB --> R
 ```
 
-### Why Each Tool Is Essential (Zero Bolt-On Wrapper)
+### Tool Synergy Breakdown
 | Tool | Role in Runtime Pipeline | Concrete Evidence in Repo |
 | :--- | :--- | :--- |
-| **Future AGI Omega** (`@future-agi/omega-core`) | Durable memory & crash-safe checkpointing across multi-hour runs | `src/utils/checkpoint.ts` (`FileMemoryStore` -> `.omega-state/omega-memory.json`) |
-| **Tirion CLI** (`tirion --prompt`) | Headless autonomous code refactoring worker invoked per detected issue | `src/agents/fixer.ts` (`execFileSync('tirion', ['--deny-tool', 'shell', '--prompt', ...])`) |
-| **SonarQube Cloud & Verifier** | Runtime security rollback guard + continuous CI quality gate (`0 bugs, 0 smells`) | `src/agents/verifier.ts` & `sonar-project.properties` (`VijjanaBhavani_Night-Shifts-Agents`) |
+| **Future AGI Omega** (`@future-agi/omega-core`) | Durable memory and crash-safe checkpointing across multi-hour runs | `src/utils/checkpoint.ts` (`FileMemoryStore` -> `.omega-state/omega-memory.json`) |
+| **Tirion CLI** (`tirion --prompt`) | Headless autonomous code refactoring worker invoked per issue | `src/agents/fixer.ts` (`execFileSync('tirion', ['--deny-tool', 'shell', '--prompt', ...])`) |
+| **SonarQube Cloud and Verifier** | Live issue ingestion + runtime rollback guard + CI quality gate | `src/agents/scanner.ts`, `src/agents/verifier.ts`, `sonar-project.properties` |
 
 ---
 
-## 3. Agent Crew Breakdown
-| Agent | File | Responsibility |
-| :--- | :--- | :--- |
-| **Scanner Agent** | `src/agents/scanner.ts` | Inspects `.ts` files for code smells (`var`, `console.log`, magic numbers, `: any`, unsafe `eval`) and seeds realistic tech debt when a workspace is clean for continuous 6+ hour runs. |
-| **Fixer Agent** | `src/agents/fixer.ts` | Saves a snapshot to `.omega-state/backups/` and calls `tirion --prompt` headlessly (with deterministic AST/regex resilience). |
-| **Verifier Agent** | `src/agents/verifier.ts` | Validates `tsc --noEmit` and blocks security violations (`eval()`, dynamic SQL), rolling back broken edits and flagging magic constants for human naming review. |
-| **Morning Reporter** | `src/agents/reporter.ts` | Generates `morning-report.html` and `MORNING_REPORT.md` in a friendly first-person voice (`I fixed...`, `I reverted...`) with **Needs You** at the top. |
+## 3. Quick Start and Verification Guide
 
----
-
-## 4. Quickstart & Verification Guide
-
-### Prerequisites
-* **Node.js** `>= 22.18.0`
-* **Tirion CLI** installed and authenticated (`tirion --version`)
-
-### Install & Build
+### 1. Install and Build
 ```bash
 npm install
 npm run build
 ```
 
-### Run Fast Demo Mode (Single Cycle + Morning Briefing)
+### 2. Run Fast Demo Mode
 ```bash
 npm run demo
 ```
-* Executes one full `Scanner -> Tirion Fixer -> Verifier -> Morning Reporter` cycle.
-* Outputs `MORNING_REPORT.md` and `morning-report.html` (open `morning-report.html` in any browser to view the dark-mode executive briefing).
+Runs one full `Scanner -> Tirion Fixer -> Verifier -> Morning Reporter` cycle and generates `MORNING_REPORT.md` and `morning-report.html`.
 
-### Run the "Pull-the-Plug" Crash Recovery Test
+### 3. Run the "Pull-the-Plug" Crash Recovery Test
 1. Start `npm run demo` or `npm run night-shift`.
-2. Press `Ctrl + C` (or close the terminal window) mid-cycle while tasks are processing.
-3. Re-run the same command: the crew reads `.omega-state/checkpoint.json` and Omega `FileMemoryStore`, logs the crash recovery event with timestamp, and resumes at the exact next pending task without repeating completed work.
+2. Press `Ctrl + C` mid-cycle while tasks are processing.
+3. Re-run the same command: the crew reads `.omega-state/checkpoint.json` and Omega `FileMemoryStore`, logs `[RECOVERY] Resuming ... pending tasks`, and continues without repeating completed tasks.
 
-### Run 6-Hour Unattended Night Shift Mode
+### 4. Run 6-Hour Unattended Night Shift Mode
 ```bash
 npm run night-shift
 ```
-* Runs continuously every 15 minutes without human intervention.
-* Appends timestamped cycle logs to `runs/night-shift.log` and refreshes `morning-report.html` after every cycle.
+Runs continuously every 15 minutes, writing timestamped logs (`[ISO-TIMESTAMP]`) to `runs/night-shift.log` and updating `morning-report.html`.
 
 ---
 
-## 5. Repository Layout
-```text
-Night-Shifts-Agents/
-├── src/
-│   ├── index.ts                 # Orchestrator, demo/night-shift loop & logger
-│   ├── agents/
-│   │   ├── scanner.ts           # Line-level tech debt scanner & workspace seeder
-│   │   ├── fixer.ts             # Backup & headless Tirion CLI refactoring agent
-│   │   ├── verifier.ts          # TypeScript + SonarQube gate & rollback engine
-│   │   └── reporter.ts          # First-person HTML & Markdown Morning Briefing
-│   └── utils/
-│       └── checkpoint.ts        # Omega FileMemoryStore + JSON checkpointing
-├── sample-target/               # Realistic TypeScript workspace cleaned by the crew
-├── runs/night-shift.log         # Timestamped 6+ hour unattended execution log
-├── morning-report.html          # 45-second visual Morning Briefing dashboard
-├── MORNING_REPORT.md            # Markdown Morning Briefing
-└── sonar-project.properties     # SonarQube Cloud project configuration
-```
-
----
-
-## 6. Transparent AI & Tool Disclosure
-* **Autonomous Coding & Runtime Refactoring:** Tirion Desktop & CLI (`tirion --prompt`)
-* **Agent Orchestration & Persistent Memory:** Future AGI Omega (`@future-agi/omega-core`, `@future-agi/omega-memory`)
+## 4. Transparent AI and Tool Disclosure
+* **Autonomous Coding and Runtime Refactoring:** Tirion Desktop and CLI (`tirion --prompt`)
+* **Agent Orchestration and Persistent Memory:** Future AGI Omega (`@future-agi/omega-core`, `@future-agi/omega-memory`)
 * **Underlying Model:** Google Gemini (`gemini-3.1-flash-lite-preview`)
-* **Static Analysis & Quality Gate:** SonarQube Cloud (`VijjanaBhavani_Night-Shifts-Agents`)
+* **Static Analysis and Quality Gate:** SonarQube Cloud (`VijjanaBhavani_Night-Shifts-Agents`)
