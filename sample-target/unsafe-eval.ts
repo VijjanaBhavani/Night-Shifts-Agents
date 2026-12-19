@@ -1,0 +1,1 @@
+var raw = 12345; eval("console.log(raw)");
